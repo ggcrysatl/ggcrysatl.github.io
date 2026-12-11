@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # 把 XHBlogs 构建成纯静态站点并发布到 GitHub Pages 的 gh-pages 分支。
 # 用法：
-#   bash scripts/publish-pages.sh              # 默认 basePath=/ggcrystal
-#   PAGES_BASE_PATH= bash scripts/publish-pages.sh   # 发布到根路径（仓库改名为 <user>.github.io 时）
+#   bash scripts/publish-pages.sh              # 默认发布到根路径（仓库名 ggcrysatl.github.io）
+#   PAGES_BASE_PATH=ggcrystal bash scripts/publish-pages.sh  # 挂到 /ggcrystal/ 子路径时使用
 # 注意：PAGES_BASE_PATH 填不带前导斜杠的路径（Windows 的 Git Bash 会改写以 / 开头的值）
 set -euo pipefail
 
-BASE_PATH="${PAGES_BASE_PATH-ggcrystal}"
-REPO_URL="${PAGES_REPO_URL:-git@github.com:ggcrysatl/ggcrystal.git}"
+BASE_PATH="${PAGES_BASE_PATH-}"
+REPO_URL="${PAGES_REPO_URL:-git@github.com:ggcrysatl/ggcrysatl.github.io.git}"
 GIT_NAME="${PAGES_GIT_NAME:-ggcrystal}"
 GIT_EMAIL="${PAGES_GIT_EMAIL:-1226593019@qq.com}"
 
